@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#922252">
+  <title>Dollzmania — A Pixel Doll Studio</title>
+  <meta name="description" content="Play dress-up like it's 2003. Mix and match pixel clothes, spin a track, and download your favorite Dollzmania looks.">
+  <meta name="siteName" content="Dollzmania">
+  <meta name="siteDescription" content="Mix and match pixel clothes, spin a track, and download your favorite Dollzmania looks.">
+  <meta property="og:site_name" content="Dollzmania">
+  <meta property="og:title" content="Dollzmania — A Pixel Doll Studio">
+  <meta property="og:description" content="Mix and match pixel clothes, spin a track, and download your favorite Dollzmania looks.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="top-checker" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="masthead-brand">
+      <div class="eyebrow"><span data-icon="spark" aria-hidden="true"></span> THE PIXEL PAPER DOLL CLUB <span data-icon="spark" aria-hidden="true"></span></div>
+      <div class="wordmark">
+        <span class="logo-decoration" aria-hidden="true"><span data-icon="spark"></span><span data-icon="spark"></span><span data-icon="heart"></span></span>
+        <h1>DOLLZMANIA</h1>
+        <span class="logo-decoration logo-decoration-right" aria-hidden="true"><span data-icon="spark"></span><span data-icon="spark"></span><span data-icon="heart"></span></span>
+      </div>
+      <p>Dress up like it’s 2003<span aria-hidden="true">.</span></p>
+    </div>
+
+    <section class="window music-window" aria-labelledby="music-title">
+      <h2 class="window-title" id="music-title"><span data-icon="music" aria-hidden="true"></span> Music Player</h2>
+      <div class="music-content">
+        <div class="now-playing">
+          <span class="disc" data-icon="disc" aria-hidden="true"></span>
+          <div class="song"><span class="micro">NOW PLAYING</span><strong id="song-name">Loading tracks…</strong></div>
+          <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="music-controls">
+          <div class="transport">
+            <button class="control" id="track-prev" type="button" aria-label="Previous track" data-icon="previous" disabled></button>
+            <button class="control play" id="track-play" type="button" aria-label="Play" data-icon="play" disabled></button>
+            <button class="control" id="track-next" type="button" aria-label="Next track" data-icon="next" disabled></button>
+          </div>
+          <label class="volume"><span data-icon="volume" aria-hidden="true"></span><span class="sr-only">Music volume</span><input id="volume" type="range" min="0" max="100" value="35"></label>
+        </div>
+        <label class="track-list"><span class="sr-only">Choose a track</span><select id="track-list" disabled><option>Track list</option></select><span data-icon="down" aria-hidden="true"></span></label>
+        <audio id="audio" preload="none" loop></audio>
+      </div>
+    </section>
+  </header>
+
+  <main class="studio" aria-label="Dollzmania studio">
+    <section class="window doll-window" aria-labelledby="doll-title">
+      <h2 class="window-title" id="doll-title"><span data-icon="heart" aria-hidden="true"></span> Pick a Doll</h2>
+      <div class="doll-content">
+        <p class="hint">Choose your base doll.</p>
+        <div class="doll-options" id="doll-options" aria-label="Base dolls">
+          <span class="doll-placeholder"></span><span class="doll-placeholder"></span><span class="doll-placeholder"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="window room-window" aria-labelledby="room-title">
+      <h2 class="window-title room-title" id="room-title"><span data-icon="spark" aria-hidden="true"></span> The Fitting Room <span class="window-buttons" aria-hidden="true"><i>−</i><i>□</i><i>×</i></span></h2>
+      <div class="room-content">
+        <div class="stage" id="stage">
+          <canvas id="portrait" width="560" height="620" tabindex="0" aria-label="Doll preview. Drag a garment to move it, or select it and use the arrow keys. Use plus or minus to resize it."></canvas>
+        </div>
+        <div class="stage-status" id="stage-status" role="status" aria-live="polite"><span data-icon="cursor" aria-hidden="true"></span><span id="stage-message">Click or drag pieces onto your doll.</span></div>
+        <div class="adjust" id="adjust" hidden>
+          <span id="adjust-name"></span>
+          <button class="control" id="smaller" type="button" aria-label="Make item smaller">−</button>
+          <button class="control" id="larger" type="button" aria-label="Make item larger">+</button>
+          <button class="control" id="remove" type="button" aria-label="Remove item" data-icon="close"></button>
+        </div>
+        <div class="room-actions">
+          <button class="action" type="button" id="undo" disabled><span data-icon="undo" aria-hidden="true"></span> Undo</button>
+          <button class="action" type="button" id="clear" disabled><span data-icon="trash" aria-hidden="true"></span> Clear</button>
+          <button class="action primary" type="button" id="save" disabled><span data-icon="download" aria-hidden="true"></span> Save Picture</button>
+        </div>
+        <a class="mobile-jump" href="#wardrobe-title">Browse the wardrobe <span data-icon="down" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section class="window wardrobe-window" aria-labelledby="wardrobe-title">
+      <h2 class="window-title" id="wardrobe-title"><span data-icon="hanger" aria-hidden="true"></span> The Wardrobe <span class="title-end" data-icon="spark" aria-hidden="true"></span></h2>
+      <div class="wardrobe-content">
+        <div class="categories" id="categories" aria-label="Wardrobe categories"></div>
+        <div class="shelf-heading"><h3 id="category-title">Hair</h3><span class="item-count" id="item-count" aria-live="polite">Loading…</span></div>
+        <div class="item-grid" id="item-grid" aria-labelledby="category-title" aria-busy="true">
+          <span class="item-placeholder"></span><span class="item-placeholder"></span><span class="item-placeholder"></span><span class="item-placeholder"></span><span class="item-placeholder"></span><span class="item-placeholder"></span>
+        </div>
+        <nav class="pagination" aria-label="Wardrobe pages">
+          <button class="control" id="page-prev" type="button" aria-label="Previous items" data-icon="left" disabled></button>
+          <span class="page-number" id="page-number">— / —</span>
+          <button class="control" id="page-next" type="button" aria-label="Next items" data-icon="right" disabled></button>
+        </nav>
+        <a class="mobile-jump" href="#room-title">View your doll <span class="point-up" data-icon="down" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><span data-icon="heart" aria-hidden="true"></span> Dollzmania <i>·</i> Original game by @dtbooks</span>
+    <span>Made of pixels &amp; a little nostalgia <span data-icon="spark" aria-hidden="true"></span></span>
+  </footer>
+
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <div class="window">
+      <h2 class="window-title" id="save-title"><span data-icon="heart" aria-hidden="true"></span> Your doll is ready!</h2>
+      <div class="save-content">
+        <img id="saved-picture" alt="Your finished doll and backdrop">
+        <div class="save-actions">
+          <form method="dialog"><button class="action" type="submit">Close</button></form>
+          <a class="action primary" id="download" download="dollzmania-doll.png"><span data-icon="download" aria-hidden="true"></span> Download PNG</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

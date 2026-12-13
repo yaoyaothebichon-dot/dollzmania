@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="288" viewBox="0 0 384 288" shape-rendering="crispEdges">
+  <defs>
+    <path id="star" d="M6 0h3v3h1v2h2v1h3v3h-3v1h-2v2H9v3H6v-3H5v-2H3V9H0V6h3V5h2V3h1z"/>
+    <path id="glint" d="M3 0h2v3h3v2H5v3H3V5H0V3h3z"/>
+  </defs>
+  <g fill="#ffb6dc">
+    <use href="#star" x="44" y="30"/>
+    <use href="#star" x="213" y="137"/>
+    <use href="#star" x="329" y="238"/>
+    <use href="#glint" x="13" y="170"/>
+    <use href="#glint" x="158" y="46"/>
+    <use href="#glint" x="279" y="84"/>
+    <use href="#glint" x="107" y="231"/>
+    <use href="#glint" x="361" y="127"/>
+  </g>
+  <g fill="#ffdfad">
+    <use href="#glint" x="255" y="19"/>
+    <use href="#glint" x="67" y="119"/>
+    <use href="#glint" x="292" y="198"/>
+    <use href="#glint" x="164" y="268"/>
+    <path d="M50 36h3v3h-3zm169 107h3v3h-3zm116 101h3v3h-3z"/>
+  </g>
+  <path fill="#f37db3" d="M6 70h2v2H6zm106-52h3v3h-3zm208 26h2v2h-2zm54 24h3v3h-3zm-270 9h2v2h-2zm48 77h3v3h-3zm161 1h2v2h-2zm-225 32h2v2h-2zm109 25h3v3h-3zm43 45h2v2h-2zm-215-13h3v3h-3zm343 30h2v2h-2z"/>
+</svg>
