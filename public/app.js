@@ -498,11 +498,6 @@ try {
   if (!response.ok) throw new Error('Wardrobe not found');
   catalog = await response.json();
   drawDolls();
-  const starters = { heads: 0, tops: 7, bottoms: 3, shoes: 1 };
-  for (const [category, index] of Object.entries(starters)) {
-    const item = catalog[category][index];
-    if (item) state.garments[category] = { item, name: itemName(category, index), dx: 0, dy: 0, scale: 1, ...fitPiece(category, item) };
-  }
   renderWardrobe();
   updateStage();
   const tracks = catalog.tracks;
